@@ -50,7 +50,9 @@ public class EventIngestionController {
             CausalEvent event = dto.toDomain();
             List<CausalViolation> violations = collectorService.ingest(event);
             return ResponseEntity.ok(new IngestResponse(
-                event.eventId(), violations.size(), violations
+                event.eventId(),
+                violations.size(),
+                violations.stream().map(ViolationDto::fromDomain).toList()
             ));
         } catch (Exception e) {
             log.error("Failed to ingest event: {}", e.getMessage(), e);
@@ -81,7 +83,7 @@ public class EventIngestionController {
      */
     @GetMapping("/traces/{traceId}/order")
     public ResponseEntity<List<CausalEventDto>> getCausalOrder(
-            @PathVariable String traceId) {
+            @PathVariable("traceId") String traceId) {
         List<CausalEvent> ordered = collectorService.getCausalOrder(traceId);
         return ResponseEntity.ok(ordered.stream().map(CausalEventDto::fromDomain).toList());
     }
@@ -103,7 +105,7 @@ public class EventIngestionController {
      */
     @GetMapping("/violations/{traceId}")
     public ResponseEntity<List<ViolationDto>> getViolationsForTrace(
-            @PathVariable String traceId) {
+            @PathVariable("traceId") String traceId) {
         return ResponseEntity.ok(
             collectorService.getViolationsForTrace(traceId).stream()
                 .map(ViolationDto::fromDomain)
@@ -183,7 +185,7 @@ public class EventIngestionController {
     }
 
     public record IngestResponse(String eventId, int violationsDetected,
-                                  List<CausalViolation> violations) {}
+                                  List<ViolationDto> violations) {}
 
     public record BatchIngestResponse(int eventsIngested, int violationsDetected) {}
 }

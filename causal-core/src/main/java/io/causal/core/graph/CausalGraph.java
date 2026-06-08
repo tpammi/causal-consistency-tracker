@@ -85,7 +85,8 @@ public class CausalGraph {
                 adjacency.get(parent.eventId()).add(event.eventId());
 
                 // Validate: parent's clock MUST happen-before (or equal) child's clock
-                CausalRelation relation = parent.vectorClock().relationTo(event.vectorClock());
+                log.debug("DAG CHECK — parent: {} clock: {} | child: {} clock: {}", parent.serviceId(), parent.vectorClock(), event.serviceId(), event.vectorClock());
+               CausalRelation relation = event.vectorClock().relationTo(parent.vectorClock());
 
                 if (relation == CausalRelation.CONCURRENT || relation == CausalRelation.HAPPENED_AFTER) {
                     CausalViolation violation = buildViolation(parent, event, relation);

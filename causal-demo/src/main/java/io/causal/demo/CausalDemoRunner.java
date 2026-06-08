@@ -62,19 +62,19 @@ public class CausalDemoRunner {
 
         // Step 2: Payment Service receives order event, merges clock, increments own
         // Clock: merge({order:1}) + increment payment = {order:1, payment:1}
-        VectorClock paymentClock = orderClock.copy();
+        VectorClock paymentClock = new VectorClock();
         paymentClock.merge(orderClock).increment("payment-svc");
         CausalEvent paymentCharged = CausalEvent.send(
-            "trace-happy-1", "payment-svc", "POST /payments", paymentClock, orderCreated.eventId());
+            "trace-happy-1", "payment-svc", "POST /payments", paymentClock.copy(), orderCreated.eventId());
         graph.addEvent(paymentCharged);
         log.info("[Happy] payment-svc CHARGE_CARD clock={}", paymentClock);
 
         // Step 3: Inventory Service receives payment event, merges, increments
         // Clock: merge({order:1, payment:1}) + increment inventory = {order:1, payment:1, inventory:1}
-        VectorClock inventoryClock = paymentClock.copy();
-        inventoryClock.increment("inventory-svc");
+        VectorClock inventoryClock = new VectorClock();
+        inventoryClock.merge(paymentClock).increment("inventory-svc");
         CausalEvent inventoryDeducted = CausalEvent.send(
-            "trace-happy-1", "inventory-svc", "POST /inventory/deduct", inventoryClock,
+            "trace-happy-1", "inventory-svc", "POST /inventory/deduct", inventoryClock.copy(),
             paymentCharged.eventId());
         graph.addEvent(inventoryDeducted);
         log.info("[Happy] inventory-svc DEDUCT_STOCK clock={}", inventoryClock);
