@@ -7,6 +7,8 @@
 [![Maven](https://img.shields.io/badge/Build-Maven-blue)](https://maven.apache.org/)
 [![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.3-brightgreen)](https://spring.io/projects/spring-boot)
 
+> **Disclaimer:** This project is a research / proof-of-concept implementation. It is not intended for production deployment without additional engineering, security review, and operational hardening.
+
 ---
 
 ## The Problem
@@ -167,3 +169,7 @@ mvn test -Pintegration      # includes Testcontainers PostgreSQL tests
 - Maven 3.9+
 - Docker (for Testcontainers integration tests)
 - PostgreSQL 15+ (optional; H2 used by default)
+
+## Attributions
+
+This project uses several open source libraries and tools. See [ATTRIBUTIONS.md](./ATTRIBUTIONS.md) for a full list of third-party components and references.
