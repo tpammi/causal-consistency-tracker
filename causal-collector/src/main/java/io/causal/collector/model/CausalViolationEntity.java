@@ -25,7 +25,7 @@ public class CausalViolationEntity {
     @Column(name = "violation_id", nullable = false, length = 36)
     private String violationId;
 
-    @Column(name = "trace_id", nullable = false, length = 36)
+    @Column(name = "trace_id", nullable = false, length = 128)
     private String traceId;
 
     @Column(name = "antecedent_id", nullable = false, length = 36)

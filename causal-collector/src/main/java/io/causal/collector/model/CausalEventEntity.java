@@ -33,7 +33,7 @@ public class CausalEventEntity {
     @Column(name = "event_id", nullable = false, length = 36)
     private String eventId;
 
-    @Column(name = "trace_id", nullable = false, length = 36)
+    @Column(name = "trace_id", nullable = false, length = 128)
     private String traceId;
 
     @Column(name = "service_id", nullable = false, length = 128)
